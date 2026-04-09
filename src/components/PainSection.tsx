@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "motion/react";
 import { AlertTriangle, CreditCard, HeartPulse, ShieldAlert } from "lucide-react";
 
@@ -33,6 +34,8 @@ const pains = [
 ];
 
 export default function PainSection() {
+  const [flippedIndex, setFlippedIndex] = useState<number | null>(null);
+
   return (
     <section className="py-24 px-4 relative">
       <div className="max-w-7xl mx-auto">
@@ -58,16 +61,18 @@ export default function PainSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="group h-[300px] perspective-1000"
+              className="group h-[300px] perspective-1000 cursor-pointer"
+              onClick={() => setFlippedIndex(flippedIndex === index ? null : index)}
             >
-              <div className="relative w-full h-full transition-all duration-500 preserve-3d group-hover:rotate-y-180">
+              <div className={`relative w-full h-full transition-all duration-500 preserve-3d group-hover:rotate-y-180 ${flippedIndex === index ? 'rotate-y-180' : ''}`}>
                 {/* Front */}
                 <div className={`absolute inset-0 glass rounded-2xl p-8 flex flex-col items-center justify-center text-center backface-hidden bg-linear-to-b ${pain.color}`}>
                   <div className="mb-6 p-4 rounded-full bg-white/5">
                     {pain.icon}
                   </div>
                   <h3 className="text-xl font-bold">{pain.front}</h3>
-                  <p className="mt-4 text-xs text-white/40 uppercase tracking-widest">Passe o mouse para ver</p>
+                  <p className="mt-4 text-xs text-white/40 uppercase tracking-widest md:block hidden">Passe o mouse para ver</p>
+                  <p className="mt-4 text-xs text-white/40 uppercase tracking-widest md:hidden block">Toque para ver</p>
                 </div>
 
                 {/* Back */}

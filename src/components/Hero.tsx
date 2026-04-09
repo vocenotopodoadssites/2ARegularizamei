@@ -1,7 +1,10 @@
+import { useState } from "react";
 import { motion } from "motion/react";
 import { MessageCircle, AlertCircle } from "lucide-react";
 
 export default function Hero({ onOpenWhatsApp }: { onOpenWhatsApp: () => void }) {
+  const [isFlipped, setIsFlipped] = useState(false);
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-10 px-4">
       {/* Background Gradients */}
@@ -44,14 +47,17 @@ export default function Hero({ onOpenWhatsApp }: { onOpenWhatsApp: () => void })
           className="relative flex justify-center items-center"
         >
           {/* 3D Card Visual */}
-          <div className="relative w-full max-w-[400px] aspect-square group perspective-1000">
+          <div 
+            className="relative w-full max-w-[400px] aspect-square group perspective-1000 cursor-pointer"
+            onClick={() => setIsFlipped(!isFlipped)}
+          >
             <motion.div 
               animate={{ 
                 rotateY: [0, 10, 0, -10, 0],
                 rotateX: [0, 5, 0, -5, 0]
               }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="w-full h-full relative preserve-3d transition-transform duration-700 group-hover:rotate-y-180"
+              className={`w-full h-full relative preserve-3d transition-transform duration-700 group-hover:rotate-y-180 ${isFlipped ? 'rotate-y-180' : ''}`}
             >
               {/* Front: Irregular */}
               <div className="absolute inset-0 glass rounded-3xl p-8 flex flex-col items-center justify-center text-center backface-hidden shadow-2xl">
